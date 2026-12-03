@@ -781,6 +781,51 @@ header .header-inner { gap: 16px 28px; }
   .stage-opening .stage-note, .stage-opening.is-open .stage-note { animation:none; opacity:.74; top:32%; transform:rotate(var(--tilt)); }
 }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+<style>
+:root { --editorial: "Cormorant Garamond", Georgia, serif; }
+header .header-inner { padding-block: 14px; }
+header nav { column-gap: clamp(14px, 2vw, 30px); }
+header nav a { min-height: 44px; display: inline-flex; align-items: center; }
+nav .nav-contact { border-radius: 2px; }
+#home .hero { padding-block: clamp(64px, 11vw, 148px); }
+#home .stage-title {
+  transform: none; font-family: var(--editorial); font-weight: 500;
+  font-size: clamp(50px, 12vw, 145px); line-height: .77;
+  letter-spacing: -.065em; color: var(--ink); text-transform: none;
+}
+#home .stage-title span {
+  background: none; color: inherit;
+  -webkit-text-stroke: 0; filter: none;
+}
+#home .stage-title span + span { font-style: italic; }
+#home .hero-line-primary { font-size: clamp(21px, 3vw, 36px); font-weight: 700; }
+#home .hero-line-secondary { font-size: clamp(13px, 1.5vw, 16px); }
+.section { padding-block: clamp(60px, 9vw, 112px); }
+.page-head { padding-block: clamp(56px, 9vw, 100px); }
+.display, .school-name, .card-label, .link-card .card-label {
+  font-family: var(--editorial); font-weight: 500;
+}
+.display { font-size: clamp(55px, 10vw, 130px); overflow-wrap: anywhere; }
+.eyebrow { font-size: 15px; letter-spacing: .15em; }
+.card, form { border-radius: 2px; }
+.card { padding: clamp(22px, 4vw, 43px); }
+.card:not(.yellow):not(.lavender):not(.mint) { background: rgba(255,255,255,.48); }
+.button { border-radius: 2px; min-height: 46px; }
+.button:hover { box-shadow: none; }
+#home .color-band { height: 4px; }
+.stage-opening { height: clamp(110px, 16vw, 210px); }
+.stage-door { background: linear-gradient(115deg, var(--cream), var(--lavender)); box-shadow: none; }
+.stage-door-right { background: linear-gradient(245deg, var(--cream), var(--mint)); }
+.stage-note { color: #7c516c; font-size: clamp(25px, 4vw, 58px); }
+@media (max-width: 760px) {
+  header nav { gap: 0 15px; }
+  header nav a { font-size: 12px; }
+  #home .stage-title { font-size: clamp(54px, 15vw, 94px); }
+  #home .hero { padding-block: 62px; }
+  .page-head .display { line-height: .92; }
+}
+</style>
 </head>
 
 <body>
@@ -813,19 +858,20 @@ header .header-inner { gap: 16px 28px; }
       <div class="hero">
         <div class="container">
           <h1 class="stage-title" tabindex="-1" lang="en" aria-label="Make it yours.">
-            <span aria-hidden="true">MAKE IT</span>
-            <span aria-hidden="true">YOURS.</span>
+            <span aria-hidden="true">Make it</span>
+            <span aria-hidden="true">yours.</span>
           </h1>
 
   <div class="hero-bottom">
     <p class="hero-copy"><span class="hero-line-primary">個性を愛し、<wbr>ともに世界へ。</span><span class="hero-line-secondary">謙虚さと感謝から生まれるエンターテインメント。</span></p>
 
-    <div class="actions">
-      <a class="button" href="#audition">
-        オーディション
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-    </div>
+<div class="actions">
+  <a class="button" href="#audition">
+    オーディション
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+</div>
+
   </div>
 </div>
 
@@ -866,14 +912,15 @@ header .header-inner { gap: 16px 28px; }
       </p>
     </article>
 
-    <article class="card mint">
-      <h3 class="card-label" lang="en">VISION</h3>
-      <p>
-        世界で活躍できるアーティストを育てます。
-        アーティストとファンがともに成長できる関係を築き、
-        健全な組織運営を続けます。
-      </p>
-    </article>
+<article class="card mint">
+  <h3 class="card-label" lang="en">VISION</h3>
+  <p>
+    世界で活躍できるアーティストを育てます。
+    アーティストとファンがともに成長できる関係を築き、
+    健全な組織運営を続けます。
+  </p>
+</article>
+
   </div>
 </div>
 
@@ -890,10 +937,11 @@ header .header-inner { gap: 16px 28px; }
       <p>代表の思いと、私たちが大切にするチームのあり方。</p>
     </a>
 
-    <a class="card link-card yellow" href="#staff">
-      <h3 class="card-label" lang="en">JOIN US ↗</h3>
-      <p>アーティストの挑戦を、ともに支える仲間へ。</p>
-    </a>
+<a class="card link-card yellow" href="#staff">
+  <h3 class="card-label" lang="en">JOIN US ↗</h3>
+  <p>アーティストの挑戦を、ともに支える仲間へ。</p>
+</a>
+
   </div>
 </div>
 
@@ -918,15 +966,16 @@ header .header-inner { gap: 16px 28px; }
       Lovinity Academy公式HPでご案内しています。
     </p>
 
-    <div class="actions">
-      <a
-        class="button"
-        href="https://lovinityacademy.github.io/lovinity-academy-website/"
-      >
-        Lovinity Academy 公式HPへ
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-    </div>
+<div class="actions">
+  <a
+    class="button"
+    href="https://lovinityacademy.github.io/lovinity-academy-website/"
+  >
+    Lovinity Academy 公式HPへ
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+</div>
+
   </div>
 </div>
 
@@ -955,19 +1004,20 @@ header .header-inner { gap: 16px 28px; }
     <p class="role">代表</p>
     <h2>Emma</h2>
 
-    <p class="quote">
-      人々に愛されるアーティストを<br>
-      生み出す環境を創りたい。
-    </p>
+<p class="quote">
+  人々に愛されるアーティストを<br>
+  生み出す環境を創りたい。
+</p>
 
-    <p class="intro">
-      それが私の信念です。
-      アーティストを目指す皆さんが、
-      自分の中に秘めた可能性を最大限に引き出し、
-      その可能性を信じてくれる仲間やファンとともに、
-      未来を切り開けるように。
-      その思いを大切にしています。
-    </p>
+<p class="intro">
+  それが私の信念です。
+  アーティストを目指す皆さんが、
+  自分の中に秘めた可能性を最大限に引き出し、
+  その可能性を信じてくれる仲間やファンとともに、
+  未来を切り開けるように。
+  その思いを大切にしています。
+</p>
+
   </div>
 </div>
 
@@ -987,29 +1037,30 @@ header .header-inner { gap: 16px 28px; }
       </p>
     </article>
 
-    <article class="card mint">
-      <h3>個性を尊重する</h3>
-      <p>
-        一人ひとりの背景や表現を尊重し、
-        自分らしさを生かせる環境を目指します。
-      </p>
-    </article>
+<article class="card mint">
+  <h3>個性を尊重する</h3>
+  <p>
+    一人ひとりの背景や表現を尊重し、
+    自分らしさを生かせる環境を目指します。
+  </p>
+</article>
 
-    <article class="card lavender">
-      <h3>ともにつくる</h3>
-      <p>
-        アーティスト・スタッフ・ファンの思いをつなぎ、
-        作品やプロジェクトを育てます。
-      </p>
-    </article>
+<article class="card lavender">
+  <h3>ともにつくる</h3>
+  <p>
+    アーティスト・スタッフ・ファンの思いをつなぎ、
+    作品やプロジェクトを育てます。
+  </p>
+</article>
 
-    <article class="card">
-      <h3>長く挑戦できる環境</h3>
-      <p>
-        心と体を大切にし、
-        安心して成長と挑戦を続けられる関係を築きます。
-      </p>
-    </article>
+<article class="card">
+  <h3>長く挑戦できる環境</h3>
+  <p>
+    心と体を大切にし、
+    安心して成長と挑戦を続けられる関係を築きます。
+  </p>
+</article>
+
   </div>
 
   <div class="actions">
@@ -1058,29 +1109,30 @@ header .header-inner { gap: 16px 28px; }
       </p>
     </article>
 
-    <article class="card lavender">
-      <h3>企画・イベント運営</h3>
-      <p>
-        イベントやファンとの交流企画を考え、
-        準備から当日の運営までを支える分野です。
-      </p>
-    </article>
+<article class="card lavender">
+  <h3>企画・イベント運営</h3>
+  <p>
+    イベントやファンとの交流企画を考え、
+    準備から当日の運営までを支える分野です。
+  </p>
+</article>
 
-    <article class="card yellow">
-      <h3>制作・技術サポート</h3>
-      <p>
-        音楽・映像・デザインなど、
-        作品を形にする制作や技術面に関わる分野です。
-      </p>
-    </article>
+<article class="card yellow">
+  <h3>制作・技術サポート</h3>
+  <p>
+    音楽・映像・デザインなど、
+    作品を形にする制作や技術面に関わる分野です。
+  </p>
+</article>
 
-    <article class="card">
-      <h3>広報・事業サポート</h3>
-      <p>
-        SNSやプロモーション、外部との連携などを通じて、
-        活動を広く届け、支える分野です。
-      </p>
-    </article>
+<article class="card">
+  <h3>広報・事業サポート</h3>
+  <p>
+    SNSやプロモーション、外部との連携などを通じて、
+    活動を広く届け、支える分野です。
+  </p>
+</article>
+
   </div>
 
   <div class="actions">
@@ -1129,29 +1181,30 @@ header .header-inner { gap: 16px 28px; }
       </p>
     </article>
 
-    <article class="card lavender">
-      <h3>ファンとともにつくる</h3>
-      <p>
-        アイデアや思いを共有し、
-        ファンが作品づくりに参加できる機会を目指します。
-      </p>
-    </article>
+<article class="card lavender">
+  <h3>ファンとともにつくる</h3>
+  <p>
+    アイデアや思いを共有し、
+    ファンが作品づくりに参加できる機会を目指します。
+  </p>
+</article>
 
-    <article class="card mint">
-      <h3>海外を見据える</h3>
-      <p>
-        語学や異文化への理解を深め、
-        海外のファンに表現を届ける活動を支えます。
-      </p>
-    </article>
+<article class="card mint">
+  <h3>海外を見据える</h3>
+  <p>
+    語学や異文化への理解を深め、
+    海外のファンに表現を届ける活動を支えます。
+  </p>
+</article>
 
-    <article class="card">
-      <h3>社会への思いを届ける</h3>
-      <p>
-        社会課題をテーマにした作品や企画を通じて、
-        人々の共感や行動につながる発信を目指します。
-      </p>
-    </article>
+<article class="card">
+  <h3>社会への思いを届ける</h3>
+  <p>
+    社会課題をテーマにした作品や企画を通じて、
+    人々の共感や行動につながる発信を目指します。
+  </p>
+</article>
+
   </div>
 
   <div class="actions">
@@ -1161,13 +1214,14 @@ header .header-inner { gap: 16px 28px; }
 <span class="arrow" aria-hidden="true">↗</span>
 </a>
 
-    <a
-      class="button button-outline"
-      href="https://lovinityacademy.github.io/lovinity-academy-website/"
-    >
-      スクールの詳細を見る
-      <span class="arrow" aria-hidden="true">↗</span>
-    </a>
+<a
+  class="button button-outline"
+  href="https://lovinityacademy.github.io/lovinity-academy-website/"
+>
+  スクールの詳細を見る
+  <span class="arrow" aria-hidden="true">↗</span>
+</a>
+
   </div>
 </div>
 
@@ -1197,26 +1251,27 @@ header .header-inner { gap: 16px 28px; }
           下のメールアドレスから、直接ご連絡いただけます。
         </p>
 
-    <p class="email">
-      <a href="mailto:lovinityproduction@gmail.com">
-        lovinityproduction@gmail.com
-      </a>
-    </p>
+<p class="email">
+  <a href="mailto:lovinityproduction@gmail.com">
+    lovinityproduction@gmail.com
+  </a>
+</p>
 
-    <p class="intro">
-      スクールのコース・料金・体験レッスンについては、
-      Lovinity Academy公式HPをご覧ください。
-    </p>
+<p class="intro">
+  スクールのコース・料金・体験レッスンについては、
+  Lovinity Academy公式HPをご覧ください。
+</p>
 
-    <div class="actions">
-      <a
-        class="button button-outline"
-        href="https://lovinityacademy.github.io/lovinity-academy-website/"
-      >
-        スクール公式HPへ
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-    </div>
+<div class="actions">
+  <a
+    class="button button-outline"
+    href="https://lovinityacademy.github.io/lovinity-academy-website/"
+  >
+    スクール公式HPへ
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+</div>
+
   </div>
 
   <form id="contact-form">
@@ -1231,57 +1286,58 @@ header .header-inner { gap: 16px 28px; }
       >
     </div>
 
-    <div class="field">
-      <label for="contact-email">メールアドレス（必須）</label>
-      <input
-        id="contact-email"
-        name="email"
-        type="email"
-        autocomplete="email"
-        maxlength="254"
-        required
-      >
-    </div>
+<div class="field">
+  <label for="contact-email">メールアドレス（必須）</label>
+  <input
+    id="contact-email"
+    name="email"
+    type="email"
+    autocomplete="email"
+    maxlength="254"
+    required
+  >
+</div>
 
-    <div class="field">
-      <label for="contact-type">お問い合わせ種別（必須）</label>
-      <select id="contact-type" name="type" required>
-        <option value="">選択してください</option>
-        <option>出演・制作のご相談</option>
-        <option>イベント・協業のご相談</option>
-        <option>スタッフ募集について</option>
-        <option>オーディションについて</option>
-        <option>その他</option>
-      </select>
-    </div>
+<div class="field">
+  <label for="contact-type">お問い合わせ種別（必須）</label>
+  <select id="contact-type" name="type" required>
+    <option value="">選択してください</option>
+    <option>出演・制作のご相談</option>
+    <option>イベント・協業のご相談</option>
+    <option>スタッフ募集について</option>
+    <option>オーディションについて</option>
+    <option>その他</option>
+  </select>
+</div>
 
-    <div class="field">
-      <label for="contact-message">お問い合わせ内容（必須）</label>
-      <textarea
-        id="contact-message"
-        name="message"
-        maxlength="3000"
-        required
-      ></textarea>
-    </div>
+<div class="field">
+  <label for="contact-message">お問い合わせ内容（必須）</label>
+  <textarea
+    id="contact-message"
+    name="message"
+    maxlength="3000"
+    required
+  ></textarea>
+</div>
 
-    <p class="form-note">
-      「メールを作成する」を押すと、
-      入力内容を記載したメール作成画面が開きます。
-      内容を確認して、メールアプリから送信してください。
-      入力内容はこのサイトには保存されません。
-    </p>
+<p class="form-note">
+  「メールを作成する」を押すと、
+  入力内容を記載したメール作成画面が開きます。
+  内容を確認して、メールアプリから送信してください。
+  入力内容はこのサイトには保存されません。
+</p>
 
-    <button class="button" type="submit">
-      メールを作成する
-      <span class="arrow" aria-hidden="true">↗</span>
-    </button>
+<button class="button" type="submit">
+  メールを作成する
+  <span class="arrow" aria-hidden="true">↗</span>
+</button>
 
-    <p
-      id="form-status"
-      class="form-status"
-      role="status"
-    ></p>
+<p
+  id="form-status"
+  class="form-status"
+  role="status"
+></p>
+
   </form>
 </div>
 
