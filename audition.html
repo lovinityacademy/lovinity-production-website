@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>オーディション応募 | Lovinity Production</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff8f1; color: #303033; font: 16px/1.7 system-ui, sans-serif; }
+    main { max-width: 760px; margin: auto; padding: 32px 18px 64px; }
+    h1 { line-height: 1.3; }
+    form { padding: clamp(16px, 5vw, 36px); border-radius: 22px; background: white; }
+    fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+    legend { font-weight: 700; }
+    label { display: block; margin: 14px 0; }
+    [hidden] { display: none !important; }
+    input:not([type="checkbox"]), textarea, select {
+      display: block; width: 100%; padding: 8px;
+      border: 1px solid #837780; border-radius: 7px; font: inherit;
+    }
+    button {
+      padding: 12px 20px; border: 0; border-radius: 24px;
+      background: #303033; color: white; font: inherit; font-weight: 700;
+    }
+    button:disabled { opacity: .5; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="./index.html#audition">オーディション案内へ戻る</a>
+  <h1>オーディションに申し込む</h1>
+  <p>応募情報と審査資料を送信してください。受付完了後に受付番号が表示されます。</p>
+
+  <form id="application" method="post" enctype="multipart/form-data">
+    <fieldset id="fields" disabled>
+      <legend>応募情報</legend>
+
+      <label>希望分野
+        <select name="track" required>
+          <option value="">選択してください</option>
+          <option value="girls">ガールズグループ</option>
+          <option value="boys">ボーイズグループ</option>
+          <option value="creator">インフルエンサー・クリエイター</option>
+        </select>
+      </label>
+
+      <label>氏名<input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>ふりがな<input name="kana" maxlength="100" required></label>
+      <label>年齢<input name="age" type="number" min="1" max="120" required></label>
+      <label>お住まいの都道府県<input name="region" maxlength="100" required></label>
+      <label>返信先メールアドレス<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <label>応募理由・自己PR<textarea name="motivation" maxlength="1500" required></textarea></label>
+      <label>活動経験・得意なこと<textarea name="experience" maxlength="1500" required></textarea></label>
+      <label>活動できる曜日・時間帯<input name="availability" maxlength="300" required></label>
+
+      <label>事務所所属・契約の有無
+        <select name="affiliation" required>
+          <option value="">選択してください</option>
+          <option>なし</option>
+          <option>あり</option>
+        </select>
+      </label>
+
+      <label>作品・SNSのURL（任意）<input type="url" name="portfolio" maxlength="500"></label>
+      <label>上半身写真（JPG・PNG・WebP）<input type="file" name="portrait" accept="image/jpeg,image/png,image/webp" required></label>
+      <label>全身写真（JPG・PNG・WebP）<input type="file" name="fullbody" accept="image/jpeg,image/png,image/webp" required></label>
+      <label hidden>歌（MP3・M4A・WAV・MP4・MOV、60〜90秒目安）<input type="file" name="voice" accept="audio/mpeg,audio/mp4,audio/wav,video/mp4,video/quicktime" disabled></label>
+      <label hidden>ダンス（MP4・MOV、60〜90秒目安）<input type="file" name="dance" accept="video/mp4,video/quicktime" disabled></label>
+      <label hidden>自己紹介・企画動画（MP4・MOV、30〜60秒目安）<input type="file" name="introduction" accept="video/mp4,video/quicktime" disabled></label>
+
+      <p>添付ファイルは合計24 MB以内です。ダンス動画は全身の動きが分かるように撮影してください。</p>
+      <label><input type="checkbox" name="consent" value="yes" required> Lovinity Productionが応募情報と添付資料を審査および応募に関する連絡に使用することに同意します。</label>
+      <label hidden><input type="checkbox" name="guardian" value="yes" disabled> 保護者の同意を得ています。</label>
+
+      <div id="challenge"></div>
+      <button type="submit">応募を送信する</button>
+    </fieldset>
+    <p id="status" role="status">認証を読み込んでいます。</p>
+  </form>
+</main>
+
+<script>
+  const siteKey = "0x4AAAAAAGdqxyKEZSfyLFAn";
+  const endpoint = "https://benylbhbpcsztapmbxqs.supabase.co/functions/v1/production-audition";
+  const form = document.querySelector("#application");
+  const fields = document.querySelector("#fields");
+  const status = document.querySelector("#status");
+  const input = name => form.elements.namedItem(name);
+  let widget;
+
+  function syncFields() {
+    const track = input("track").value;
+    const group = ["girls", "boys"].includes(track);
+    const minor = input("age").value !== "" && Number(input("age").value) < 18;
+
+    for (const [name, visible] of [
+      ["voice", group],
+      ["dance", group],
+      ["introduction", track === "creator"],
+      ["guardian", minor]
+    ]) {
+      const control = input(name);
+      control.parentElement.hidden = !visible;
+      control.disabled = !visible;
+      control.required = visible;
+      if (!visible) {
+        if (control.type === "checkbox") control.checked = false;
+        else control.value = "";
+      }
+    }
+  }
+
+  input("track").addEventListener("change", syncFields);
+  input("age").addEventListener("input", syncFields);
+  syncFields();
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (widget === undefined || fields.disabled) return;
+
+    const data = new FormData(form);
+    const bytes = [...data.values()].reduce(
+      (total, value) => total + (value instanceof File ? value.size : 0),
+      0
+    );
+    if (bytes > 24_000_000) {
+      status.textContent = "添付ファイルを合計24 MB以内にしてください。";
+      return;
+    }
+
+    const token = window.turnstile.getResponse(widget);
+    if (!token) {
+      status.textContent = "画面の認証を完了してから送信してください。";
+      return;
+    }
+
+    fields.disabled = true;
+    status.textContent = "送信中です。画面を閉じずにお待ちください。";
+    let accepted = false;
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "x-audition-challenge": token },
+        body: data
+      });
+      const result = await response.json();
+      if (!response.ok || !result.receipt) {
+        throw new Error(result.error || "応募を送信できませんでした。");
+      }
+      accepted = true;
+      form.reset();
+      syncFields();
+      status.textContent = "応募を受け付けました。受付番号 " + result.receipt;
+    } catch (error) {
+      status.textContent = error.message || "通信に失敗しました。";
+    } finally {
+      if (!accepted) {
+        fields.disabled = false;
+        window.turnstile.reset(widget);
+      }
+    }
+  });
+
+  window.loadAuditionChallenge = () => {
+    widget = window.turnstile.render("#challenge", {
+      sitekey: siteKey,
+      action: "audition"
+    });
+    fields.disabled = false;
+    status.textContent = "";
+  };
+
+  const script = document.createElement("script");
+  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=loadAuditionChallenge&render=explicit";
+  script.async = true;
+  script.onerror = () => {
+    status.textContent = "認証を読み込めませんでした。ページを再読み込みしてください。";
+  };
+  document.head.append(script);
+</script>
+</body>
+</html>
