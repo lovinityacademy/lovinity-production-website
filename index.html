@@ -846,6 +846,25 @@ nav .nav-contact { border-radius: 2px; }
   .course-slider-track figure { transition:none; }
 }
 </style>
+<style>
+/* 共通背景：トップとサイト内の各案内ページ */
+body {
+  min-height: 100vh;
+  background: linear-gradient(rgba(252,249,255,.64),rgba(252,249,255,.64)),
+              var(--holographic) center / cover no-repeat fixed,
+              #eee8f5;
+}
+#home .hero { background: transparent; }
+main .section, main .page-head { background: rgba(253,250,255,.76); }
+main .section.lavender, main .page-head.lavender { background: rgba(241,232,255,.78); }
+main .section.mint, main .page-head.mint { background: rgba(231,249,242,.79); }
+main .section.yellow, main .page-head.yellow { background: rgba(255,247,220,.79); }
+main .page-head.coral { background: rgba(255,232,237,.83); }
+header { background: rgba(253,250,255,.92); }
+@media (max-width: 760px) {
+  body { background-attachment: scroll; background-size: auto, 190% auto, auto; background-repeat: no-repeat, repeat-y, no-repeat; background-position: center, center top, center; }
+}
+</style>
 </head>
 
 <body>
