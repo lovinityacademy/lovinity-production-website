@@ -865,6 +865,56 @@ header { background: rgba(253,250,255,.92); }
   body { background-attachment: scroll; background-size: auto, 190% auto, auto; background-repeat: no-repeat, repeat-y, no-repeat; background-position: center, center top, center; }
 }
 </style>
+<style>
+#team .team-roles-heading { margin-top: 68px; }
+#team .grid {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: repeat(2, minmax(0, 272px));
+  justify-content: center;
+  gap: 24px;
+}
+#team .grid::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(84%, 480px);
+  aspect-ratio: 1;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #946e9b;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#team .grid > .card {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  aspect-ratio: 1;
+  padding: 14%;
+  border: 1px solid #5b436538;
+  border-radius: 50%;
+  color: #35303e;
+  text-align: center;
+  box-shadow: 0 8px 22px #402d4c12;
+}
+#team .grid > .card:nth-child(1) { background: #f8e4ee; }
+#team .grid > .card:nth-child(2) { background: #e0f2eb; }
+#team .grid > .card:nth-child(3) { background: #ece5f8; }
+#team .grid > .card:nth-child(4) { background: #fff4d9; }
+#team .grid > .card h3 { margin: 0; font-size: 20px; line-height: 1.45; }
+#team .grid > .card p { margin: 0; font-size: 14px; line-height: 1.7; }
+@media (max-width: 600px) {
+  #team .grid { grid-template-columns: minmax(0, 260px); gap: 18px; }
+  #team .grid::before {
+    width: 0;
+    height: 85%;
+    border: 0;
+    border-left: 1px solid #946e9b;
+    border-radius: 0;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -1099,6 +1149,15 @@ header { background: rgba(253,250,255,.92); }
 
   </div>
 
+  <p class="eyebrow team-roles-heading" lang="en">OUR TEAMS</p>
+  <h2>チームの役割</h2>
+  <p class="intro">アーティストの挑戦を、それぞれの立場から支えます。アーティスト自身が作品づくりに関わり、ファンの声も取り入れながら活動を育てます。</p>
+  <div class="grid">
+    <article class="card"><h3>企画・事業</h3><p>事業開発、ビジョン構築、企画、事業推進、協調プロジェクト</p></article>
+    <article class="card mint"><h3>育成・マネジメント</h3><p>アーティスト管理、マネージャー、育成・サポート</p></article>
+    <article class="card lavender"><h3>制作・イベント</h3><p>制作管理、制作進行管理、技術サポート、イベント運営</p></article>
+    <article class="card yellow"><h3>広報・運営</h3><p>マーケティング、スポンサー対応、財務計画、法務</p></article>
+  </div>
   <div class="actions">
     <a class="button" href="#staff">
       スタッフ募集を見る
