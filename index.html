@@ -1788,6 +1788,82 @@ href="https://lovinityacademy.github.io/lovinity-academy-website/">
     background: #f1e7f4;
   }
 </style>
+  <style>
+  #home .hero {
+    padding-block: clamp(54px, 9vw, 120px);
+  }
+
+  #home .hero-bottom {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 900px);
+    margin-inline: auto;
+    padding: 0 clamp(12px, 3vw, 32px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #home .hero-bottom::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -26px 0 -12px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 249, 255, .96) 0%,
+      rgba(255, 249, 255, .84) 48%,
+      rgba(255, 249, 255, 0) 75%
+    );
+  }
+
+  #home .hero-line-primary {
+    color: #2d173a;
+    font-size: clamp(30px, 5.4vw, 64px);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  #home .hero-line-secondary {
+    color: #392344;
+    font-size: clamp(15px, 1.9vw, 22px);
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+
+  #home .hero-bottom .intro,
+  #home .hero-tracks {
+    color: #392344;
+  }
+
+  #home .hero-bottom .actions {
+    margin-top: 24px;
+  }
+
+  #home .hero a.hero-audition {
+    background: #44205d;
+    color: #fff;
+    box-shadow: 0 8px 22px #44205d40;
+  }
+
+  #home .hero a.hero-audition:hover {
+    background: #5d3078;
+  }
+
+  @media (max-width: 540px) {
+    #home .hero-bottom::before {
+      inset: -20px 0 -8px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(255, 249, 255, .96) 0%,
+        rgba(255, 249, 255, .87) 52%,
+        rgba(255, 249, 255, 0) 78%
+      );
+    }
+  }
+</style>
 </body>
 </html>
 
