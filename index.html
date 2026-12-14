@@ -953,16 +953,23 @@ header { background: rgba(253,250,255,.92); }
           </h1>
 
   <div class="hero-bottom">
-    <p class="hero-copy"><span class="hero-line-primary">個性を愛し、<wbr>ともに世界へ。</span><span class="hero-line-secondary">謙虚さと感謝から生まれるエンターテインメント。</span></p>
-    <p class="intro">アーティスト育成・イベント企画・作品制作</p>
+  <p class="hero-copy">
+    <span class="hero-line-primary">個性を愛し、<wbr>ともに世界へ。</span>
+    <span class="hero-line-secondary">謙虚さと感謝から生まれるエンターテインメント。</span>
+  </p>
 
-<div class="actions">
-  <a class="button" href="#audition">
-    オーディションの募集要項を見る
-    <span class="arrow" aria-hidden="true">↗</span>
-  </a>
-</div>
+  <p class="intro">アーティスト育成・イベント企画・作品制作</p>
 
+  <p class="hero-tracks">
+    <span>ガールズ・ボーイズグループ</span>
+    <span>インフルエンサー・クリエイター</span>
+  </p>
+
+  <div class="actions">
+    <a class="button hero-audition" href="#audition">
+      オーディション募集を見る
+      <span aria-hidden="true">→</span>
+    </a>
   </div>
 </div>
 
@@ -1717,6 +1724,69 @@ href="https://lovinityacademy.github.io/lovinity-academy-website/">
   right: 3px;
   background: currentColor;
 }
+</style>
+  <style>
+  #home .hero {
+    padding-block: clamp(32px, 7vw, 100px);
+  }
+
+  #home .hero-bottom {
+    width: min(100%, 780px);
+    margin-inline: auto;
+    padding: clamp(22px, 5vw, 54px);
+    border: 1px solid #ffffffca;
+    border-radius: clamp(20px, 4vw, 36px);
+    background: #faf7fcec;
+    box-shadow: 0 16px 48px #32244120;
+  }
+
+  #home .hero-line-primary,
+  #home .hero-line-secondary {
+    color: #302637;
+  }
+
+  #home .hero-tracks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    margin: 16px 0 0;
+    color: #4d3d53;
+    font-size: clamp(.875rem, 2vw, 1rem);
+    line-height: 1.65;
+  }
+
+  #home .hero-bottom .actions {
+    margin-top: 20px;
+  }
+
+  #home .hero a.hero-audition {
+    min-height: 48px;
+    max-width: 100%;
+    background: #35283c;
+    color: #fff;
+  }
+
+  #home .hero a.hero-audition:hover {
+    background: #59405f;
+  }
+
+  #home .hero a.hero-audition:focus-visible {
+    outline: 2px solid #35283c;
+    outline-offset: 4px;
+  }
+
+  .instagram-fixed {
+    width: 44px;
+    height: 44px;
+    background: #faf7fc;
+    color: #603d69;
+    box-shadow: 0 4px 14px #35283c26;
+  }
+
+  .instagram-fixed:hover {
+    background: #f1e7f4;
+  }
 </style>
 </body>
 </html>
