@@ -1590,6 +1590,45 @@ href="https://lovinityacademy.github.io/lovinity-academy-website/"
   }, 5200);
 }
 </script>
+  <a class="instagram-fixed"
+   href="https://www.instagram.com/lovinityproduction/"
+   aria-label="Lovinity ProductionのInstagram">
+  Instagram <span aria-hidden="true">↗</span>
+</a>
+
+<style>
+  .instagram-fixed {
+    position: fixed;
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 15px;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    background: #35283c;
+    color: #fff;
+    box-shadow: 0 4px 18px #35283c40;
+    font: 600 14px/1.2 system-ui, sans-serif;
+    text-decoration: none;
+  }
+
+  .instagram-fixed:hover {
+    background: #503955;
+  }
+
+  .instagram-fixed:focus-visible {
+    outline: 2px solid #503955;
+    outline-offset: 3px;
+  }
+
+  body {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+  }
+</style>
 </body>
 </html>
 
