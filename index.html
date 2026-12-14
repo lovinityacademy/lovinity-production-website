@@ -1593,7 +1593,7 @@ href="https://lovinityacademy.github.io/lovinity-academy-website/"
   <a class="instagram-fixed"
    href="https://www.instagram.com/lovinityproduction/"
    aria-label="Lovinity ProductionのInstagram">
-  Instagram <span aria-hidden="true">↗</span>
+  <span class="instagram-icon" aria-hidden="true"></span>
 </a>
 
 <style>
@@ -1628,6 +1628,47 @@ href="https://lovinityacademy.github.io/lovinity-academy-website/"
   body {
     padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
   }
+  .instagram-fixed {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  justify-content: center;
+  background: linear-gradient(145deg, #7638d4, #c92c83 55%, #ad4837);
+}
+
+.instagram-icon {
+  position: relative;
+  box-sizing: border-box;
+  width: 23px;
+  height: 23px;
+  border: 2px solid currentColor;
+  border-radius: 7px;
+}
+
+.instagram-icon::before,
+.instagram-icon::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.instagram-icon::before {
+  width: 7px;
+  height: 7px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid currentColor;
+}
+
+.instagram-icon::after {
+  width: 3px;
+  height: 3px;
+  top: 3px;
+  right: 3px;
+  background: currentColor;
+}
 </style>
 </body>
 </html>
