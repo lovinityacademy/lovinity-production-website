@@ -1864,6 +1864,174 @@ href="https://lovinityacademy.github.io/lovinity-academy-website/">
     }
   }
 </style>
+  <!-- Lovinity Music Player -->
+<audio id="lovinityMusic" loop preload="none">
+  <source src="./Lovinity%20%E2%85%A1.m4a" type="audio/mp4">
+</audio>
+
+<button id="musicButton"
+        type="button"
+        aria-label="音楽を再生"
+        aria-pressed="false">
+
+  <span class="music-wave" aria-hidden="true">
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+  </span>
+
+  <span id="musicText">SOUND OFF</span>
+</button>
+
+<style>
+#musicButton {
+  position: fixed;
+  right: calc(68px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,.9);
+  background: rgba(255,255,255,.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 4px 18px rgba(70,40,100,.15);
+  color: #4a285e;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+#musicButton.playing {
+  background: linear-gradient(
+    120deg,
+    #49276c,
+    #8154ad,
+    #67318b
+  );
+  color: white;
+}
+
+#musicButton:active {
+  transform: scale(.95);
+}
+
+.music-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+
+.music-wave i {
+  display: block;
+  width: 2px;
+  height: 5px;
+  border-radius: 5px;
+  background: currentColor;
+}
+
+.music-wave i:nth-child(2) {
+  height: 11px;
+}
+
+.music-wave i:nth-child(3) {
+  height: 17px;
+}
+
+.music-wave i:nth-child(4) {
+  height: 9px;
+}
+
+#musicButton.playing .music-wave i {
+  animation: lovinityWave .8s ease-in-out infinite;
+}
+
+#musicButton.playing .music-wave i:nth-child(2) {
+  animation-delay: -.4s;
+}
+
+#musicButton.playing .music-wave i:nth-child(3) {
+  animation-delay: -.2s;
+}
+
+#musicButton.playing .music-wave i:nth-child(4) {
+  animation-delay: -.6s;
+}
+
+#musicButton.playing .music-wave i:nth-child(5) {
+  animation-delay: -.3s;
+}
+
+@keyframes lovinityWave {
+  0%, 100% { height: 4px; }
+  50% { height: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #musicButton.playing .music-wave i {
+    animation: none;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const music = document.getElementById("lovinityMusic");
+  const button = document.getElementById("musicButton");
+  const text = document.getElementById("musicText");
+
+  music.volume = 0.45;
+
+  function updateMusicButton(playing) {
+    button.classList.toggle("playing", playing);
+    text.textContent = playing ? "SOUND ON" : "SOUND OFF";
+    button.setAttribute("aria-pressed", String(playing));
+    button.setAttribute(
+      "aria-label",
+      playing ? "音楽を一時停止" : "音楽を再生"
+    );
+  }
+
+  button.addEventListener("click", async () => {
+    if (!music.paused) {
+      music.pause();
+      return;
+    }
+
+    try {
+      await music.play();
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      updateMusicButton(false);
+      text.textContent = "再生エラー";
+    }
+  });
+
+  music.addEventListener("playing", () => {
+    updateMusicButton(true);
+  });
+
+  music.addEventListener("pause", () => {
+    updateMusicButton(false);
+  });
+
+  music.addEventListener("error", () => {
+    updateMusicButton(false);
+    text.textContent = "再生エラー";
+  });
+})();
+</script>
 </body>
 </html>
 
